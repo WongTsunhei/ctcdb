@@ -21,6 +21,8 @@ class TripReportModel extends Model
     public $uploader_id = 0;
     public $uploader_name = '';
     public $upload_date = '';
+    public $deleter_id = null;
+    public $last_modified = '';
 
     // The next 3 attributes are arrays of gpx, image and map database rows
     // for this trip report, with the addition of ordering and the removal
@@ -39,18 +41,18 @@ class TripReportModel extends Model
         parent::__construct();
         $this->setTable('tripreport');
 
-        $this->tripReportFields = $this->db->getFieldNames('tripreport');
-        $this->gpxFields = $this->db->getFieldNames('gpx');
-        $this->tripReportGPXFields = $this->db->getFieldNames('tripreport_gpx');
-        $this->allowedFields = array_merge($this->tripReportFields, $this->gpxFields, $this->tripReportGPXFields);
+        $tripReportFields = $this->db->getFieldNames('tripreport');
+        $gpxFields = $this->db->getFieldNames('gpx');
+        $tripReportGPXFields = $this->db->getFieldNames('tripreport_gpx');
+        $this->allowedFields = array_merge($tripReportFields, $gpxFields, $tripReportGPXFields);
     }
 
 
     // Just returns a new empty trip report
     public function create()
     {
-        $this->year = strftime('%Y');
-        $this->upload_date = strftime('%Y%m%d');
+        $this->year = date('%Y');
+        $this->upload_date = date('%Y%m%d');
         $this->gpxs = array();
         $this->images = array();
         $this->maps = array();

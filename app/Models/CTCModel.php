@@ -289,8 +289,7 @@ class CTCModel extends Model
         }
         $id1 = $ids[0];
         $id2 = $ids[1];
-        $this->db->query(
-            "update memberships set dateClosedAdmin=now(), statusAdmin='Decoupled' where id = $membershipId");
+        $this->db->query("update memberships set dateClosedAdmin=now(), statusAdmin='Decoupled' where id = $membershipId");
         if ($this->db->affectedRows() != 1) {
             return false;
         }
@@ -1543,7 +1542,7 @@ ORDER BY membershipName";
     {
         $saltChars  = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         $salt   = '';
-        mt_srand(10000000*(double)microtime());
+        mt_srand((int)(10000000*(double)microtime()));
         for ($i = 0; $i < 16; $i++) {
             $salt .= $saltChars[mt_rand(0,61)];
         }
