@@ -507,7 +507,7 @@ query_;
         foreach ($queryResult as $row)
         {
             foreach ($row as $item) {
-                $out .= $enclosure.str_replace($enclosure, $enclosure.$enclosure, $item).$enclosure.$delim;
+                $out .= $enclosure.str_replace($enclosure, $enclosure.$enclosure, $item ?? '').$enclosure.$delim;
             }
             $out = rtrim($out);
             $out .= $newline;

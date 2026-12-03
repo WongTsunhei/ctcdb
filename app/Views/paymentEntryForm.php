@@ -92,7 +92,7 @@ foreach ($memberships as $membership) {
             echo "<td><input type='checkbox' name='cb$id' value='Paid' $selectString /></td>";
         }
         else if (in_array($key, $noEdit)) {
-            $value = htmlentities($membership[$key]);
+            $value = htmlentities($membership[$key] ?? '');
             echo "<td>$value</td>";
         }
         else {
@@ -102,7 +102,7 @@ foreach ($memberships as $membership) {
                 $class = $reloadValues[$fieldName]['status'];
             }
             else {
-                $value = htmlentities($membership[$key]);
+                $value = htmlentities($membership[$key] ?? '');
                 $class = "";
             }
             if ($key == 'DatePaid') {
