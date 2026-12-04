@@ -50,7 +50,7 @@ foreach ($payments as $payment) {
             $row[] = anchor("subs/deletePayment2/$year/$id", "Delete");
         }
         else  {
-            $row[] = htmlentities($payment[$key]);
+            $row[] = htmlentities($payment[$key] ?? '');
         }
     }
     $table_data[] = $row	;

@@ -29,7 +29,7 @@ if (count($table) == 0) {
         foreach ($columns as $column) {
             $field = $row[$column];
             $value = $field['value'];
-            $safeValue = htmlentities($value);
+            $safeValue = htmlentities($value ?? '');
             $classes = array();
             if ($field['changed']) $classes[] = "ColumnChanged";
             if ($field['suspect']) $classes[] = "ColumnSuspect";

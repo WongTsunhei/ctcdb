@@ -180,8 +180,8 @@ END;
                 log_message('debug', 'Email not sent in development mode');
             } else {
                 helper('utilities');
+                $mailSent = sendEmail($from, $sender, $to, $subject, $body);
             }
-            $mailSent = sendEmail($from, $sender, $to, $subject, $body);
 
             echo( "<p>Your form has been submitted.</p>".
                   "<p>Thank you for your interest in the CTC. Our Membership Officer will be in touch with you soon.</p>" );
